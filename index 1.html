@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Nevaeh, one question</title>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;overflow-x:hidden;text-align:center;color:#fff0f4;font:1.35rem/1.65 "Cormorant Garamond",serif;background:radial-gradient(circle at top,#6b1740,#1c0514 70%) fixed}
+canvas{position:fixed;inset:0;pointer-events:none}
+main{position:relative;max-width:34rem;animation:in 1.4s both}
+@keyframes in{from{opacity:0;transform:translateY(35px);filter:blur(8px)}}
+h1{font:400 clamp(3rem,13vw,5rem)/1.25 "Pinyon Script",cursive;color:#ffbdd1;text-shadow:0 0 28px #ff5c9199}
+p{margin:1rem 0}
+button{font:600 1.2rem "Cormorant Garamond",serif;border-radius:99px;border:1px solid #ffbdd1;padding:.7em 2em;cursor:pointer;color:#fff;background:#ffffff14;transition:all .35s cubic-bezier(.2,.8,.2,1)}
+#yes,.go{background:linear-gradient(135deg,#ff5c91,#c2185b);box-shadow:0 0 30px #ff5c9188}
+#row{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:1.5rem}
+#yes{max-width:100%}
+#no.run{position:fixed;z-index:5}
+.heart{position:fixed;bottom:-30px;color:#ff8fb1;font-style:normal;pointer-events:none;animation:up 10s linear forwards}
+@keyframes up{10%{opacity:.6}from{opacity:0}to{opacity:0;transform:translateY(-110vh) rotate(30deg)}}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;min-height:48px}
+main{width:100%;overflow-wrap:break-word}
+#yes{white-space:nowrap}
+.go{width:min(100%,20rem)}
+@media(max-width:480px){body{padding:20px max(16px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));font-size:1.18rem}h1{font-size:clamp(2.6rem,13vw,3.6rem)}p{margin:.75rem 0}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<main id="m"></main>
+<script>
+const m=document.getElementById('m');
+function page(html){m.innerHTML=html;m.style.animation='none';m.offsetWidth;m.style.animation='';scrollTo(0,0)}
+function sorry(){page(`<h1>My Nevaeh</h1><p>Before I ask you anything, I owe you an apology.</p><p>I’m truly sorry for hurting your feelings. You deserved gentleness, and I’m sorry for the times I didn’t give it to you.</p><p>I won’t make excuses. I want to listen, to do better and to show you through what I do, not only what I say.</p><button class="go" onclick="love()">Keep reading</button>`)}
+function love(){page(`<h1>You are my favourite</h1><p>Your smile makes ordinary days feel special. Your voice is the one I could listen to for hours.</p><p>With you I laugh more, hope more and want to be a better man.</p><p>I don’t want a perfect story. I want a real one, with you in it.</p><button class="go" onclick="ask()">There’s one more thing</button>`)}
+const pleas=['Are you sure?','Think about it again…','My heart is right here','The Yes button looks nice, doesn’t it?','Please, my love?','You can’t catch that one','Just say yes ❤️'];
+let tries=0;
+function ask(){page(`<h1>Nevaeh, will you be my wife/girlfriend?</h1><p id="say">With all my heart, Keem</p><div id="row"><button id="yes" onclick="yay()">Yes 💍</button><button id="no">No</button></div>`);
+const no=document.getElementById('no');
+no.onpointerenter=no.onpointerdown=no.onclick=dodge}
+let last=0;
+function dodge(e){e.preventDefault();if(Date.now()-last<250)return;last=Date.now();tries++;
+const no=document.getElementById('no'),yes=document.getElementById('yes');
+document.getElementById('say').textContent=pleas[Math.min(tries-1,pleas.length-1)];
+yes.style.fontSize=`min(${1.2+tries*.45}rem,15vw)`;yes.style.padding=`${.7+tries*.1}em 1em`;
+if(tries>=8){no.remove();return}
+if(!no.classList.contains('run')){no.classList.add('run');document.body.append(no)}
+no.style.left=10+Math.random()*(innerWidth-no.offsetWidth-20)+'px';no.style.top=10+Math.random()*(innerHeight-no.offsetHeight-20)+'px';
+no.style.transform=`scale(${1-tries*.08})`}
+function yay(){document.getElementById('no')?.remove();
+page(`<h1>She said yes!</h1><p>Nevaeh, you have just made me the happiest man.</p><p>I promise to care for your heart, to be honest with you, to say sorry when I’m wrong and to keep choosing you.</p><p>Here’s to us, today and every year after.</p><h1>Love, Keem ❤️</h1>`);
+for(let i=0;i<12;i++)setTimeout(boom,i*200);setInterval(boom,900)}
+const c=document.getElementById('c'),g=c.getContext('2d');let p=[];
+const size=()=>{c.width=innerWidth;c.height=innerHeight};size();onresize=size;
+function boom(){if(document.hidden)return;const x=c.width*(.1+Math.random()*.8),y=c.height*(.1+Math.random()*.55),col=['#ff5c91','#ffbdd1','#ffd98a','#fff'][Math.random()*4|0];
+for(let i=0;i<90;i++){const t=i/90*6.283,s=1+Math.random()*4;p.push({x,y,col,a:1,vx:Math.cos(t)*s,vy:Math.sin(t)*s})}}
+(function draw(){g.clearRect(0,0,c.width,c.height);p=p.filter(q=>q.a>0);for(const q of p){q.x+=q.vx;q.y+=q.vy;q.vx*=.97;q.vy=q.vy*.97+.035;q.a-=.012;g.globalAlpha=Math.max(q.a,0);g.fillStyle=q.col;g.beginPath();g.arc(q.x,q.y,2,0,7);g.fill()}requestAnimationFrame(draw)})();
+setInterval(()=>{if(document.hidden)return;const h=document.createElement('i');h.className='heart';h.textContent='♥';h.style.left=Math.random()*95+'vw';h.onanimationend=()=>h.remove();document.body.append(h)},800);
+sorry();
+</script>
+</body>
+</html>
